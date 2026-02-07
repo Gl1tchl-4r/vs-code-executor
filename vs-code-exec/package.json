@@ -1,0 +1,61 @@
+{
+  "name": "my-executor",
+  "displayName": "My Executor",
+  "version": "1.0.0",
+  "main": "./extension.js",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onView:my-delta-panel"
+  ],
+    "contributes": {
+    "commands": [
+        {
+        "command": "my-executor.run",
+        "title": "Execute Code",
+        "icon": "$(play)"
+        },
+        {
+        "command": "my-executor.selectAll",
+        "title": "Select All Accounts",
+        "icon": "$(checklist)"
+        }
+    ],
+    "menus": {
+        "view/title": [
+        {
+            "command": "my-executor.selectAll",
+            "when": "view == my-executor-panel",
+            "group": "navigation@1"
+        },
+        {
+            "command": "my-executor.run",
+            "when": "view == my-executor-panel",
+            "group": "navigation@2"
+        }
+        ]       
+    },
+    "viewsContainers": {
+        "activitybar": [
+        {
+            "id": "my-executor-explorer",
+            "title": "Account Manager",
+            "icon": "$(remote-explorer)"
+        }
+        ]
+    },
+    "views": {
+        "my-executor-explorer": [
+        {
+            "id": "my-executor-panel",
+            "name": "Account Manager",
+            "type": "webview"
+        }
+        ]
+    }
+    },
+  "dependencies": {
+    "ws": "^8.19.0"
+  }
+}
